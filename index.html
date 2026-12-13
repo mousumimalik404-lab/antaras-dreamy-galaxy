@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Galaxy ♡</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;color:white;background:linear-gradient(150deg,#090d2b,#241044,#101c43);min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#c9b8ff 1px,transparent 1px);background-size:65px 65px,95px 95px;background-position:0 0,30px 40px;animation:twinkle 4s infinite alternate;opacity:.65}
+@keyframes twinkle{from{opacity:.25}to{opacity:.8}}
+header{text-align:center;padding:65px 15px 35px;position:relative}
+.moon{font-size:65px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px)}}
+h1{font-size:35px;color:#e7caff;margin:15px 0;text-shadow:0 0 20px #c18bff}
+.subtitle{color:#e6c9f4;font-style:italic;line-height:1.8}
+button{border:1px solid #d8b4ff;border-radius:25px;padding:12px 22px;color:white;background:linear-gradient(100deg,#7345a5,#b35d9c);font-size:15px;cursor:pointer;margin:10px 4px;box-shadow:0 0 15px #a75bba55}
+button:active{transform:scale(.96)}
+section{max-width:650px;margin:25px auto;padding:25px 18px;text-align:center;position:relative}
+.card{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:24px 18px;margin:15px 0;backdrop-filter:blur(8px);box-shadow:0 5px 25px #0003}
+h2{color:#e9b8ff;margin-bottom:18px}
+p{line-height:1.9;color:#f5eafa}
+.heart{color:#ff9bd5;font-size:24px}
+.hidden{display:none}
+input{width:90%;max-width:300px;padding:13px;border-radius:20px;border:1px solid #d8b4ff;outline:none;text-align:center;margin:12px;background:#fff;color:#33204d;font-size:16px}
+.flower{font-size:38px;display:inline-block;margin:8px;cursor:pointer;transition:.3s}
+.flower:active{transform:scale(1.5)}
+footer{text-align:center;padding:35px 15px;color:#dcb8ec;position:relative}
+#result{margin-top:15px;color:#ffc5e9}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+<div class="moon">🌙</div>
+<h1>Our Little Galaxy ♡</h1>
+<p class="subtitle">Two hearts, countless stars,<br>one beautiful story.</p>
+<p style="margin-top:15px">For My Puchki 🎀</p>
+<button onclick="enterGalaxy()">✨ Enter My Universe</button>
+</header>
+<main id="universe">
+<section class="card">
+<h2>💌 A Letter For You</h2>
+<p>Jano Puchki, tomake bolar moto amar onek kotha ache. Kichu kotha hashi hoye beriye ase, kichu abar moner modhye theke jay. Tobuo tomar sathe protita chotto muhurto amar kache special. 🤍</p>
+</section>
+<section>
+<h2>🧸 Things I Love About You</h2>
+<div class="card"><p>🌸 Tomar mishti hashi</p><p>🎀 Tomar chotto chotto dushtumi</p><p>💗 Tomar abhimaan</p><p>🌷 Tomar natkhat kothagulo</p><p>✨ Tomar nijer moto kore thaka</p></div>
+</section>
+<section>
+<h2>🌷 A Garden of Happiness</h2>
+<div class="card"><p>Protita fuler modhye lukiye ache tomar jonno ekta mishti message!</p>
+<div><span class="flower" onclick="flowerMessage()">🌷</span><span class="flower" onclick="flowerMessage()">🌸</span><span class="flower" onclick="flowerMessage()">🌻</span><span class="flower" onclick="flowerMessage()">🌹</span></div>
+<p id="flowerText">Ekta ful-e click koro! 🤭</p></div>
+</section>
+<section><h2>🎮 A Little Quiz</h2><div class="card"><p>Amar ei chotto universe-er special manush-ti ke?</p><button onclick="quiz(true)">Tultuli 🎀</button><button onclick="quiz(false)">Chand 🌙</button><p id="quizResult"></p></div></section>
+<section><h2>🌠 Our Little Memories</h2><div class="card"><p>Ei jaygata tomar sundor sundor chobi ar amader special memories-er jonno rekhechi. 🤍</p><p style="font-size:35px;margin:15px">📸 🌸 🖼️</p><p>Our memories are little stars in our universe.</p><p style="color:#dcb8ec">Photos coming soon...</p></div></section>
+<section><h2>🌙 A Message From The Moon</h2><div class="card"><p>Chand jemon raatke sundor kore, temon tomar uposthiti amar dinguloke rongin kore. ✨</p></div></section>
+<section><h2>🎁 Open Your Mystery Gift</h2><div class="card"><div style="font-size:55px" id="gift">🎁</div><button onclick="openGift()">Open My Gift</button><p id="giftText"></p></div></section>
+<section><h2>💗 A Little More Ador</h2><div class="card"><p>Amar Tultuli-r jonno unlimited ador reserve ache! 🤭</p><button onclick="ador('😚 Kiss Attack! Ekta virtual kiss tomar jonno!')">😚 Kiss Attack</button><button onclick="ador('🫂 Ekta boro virtual hug tomar jonno!')">🫂 Virtual Hug</button><button onclick="ador('🧸 Esho Puchki, aj ektu beshi ador kori!')">🧸 Ador Box</button><p id="adorText"></p></div></section>
+<section><h2>😤 When Puchku Gets Busted!</h2><div class="card"><p>Jokhon Puchku ektu beshi dushtumi kore... 🤭</p><p style="margin:15px">Tultuli-r Warning ⚠️</p><button onclick="busted()">Show Warning!</button><p id="bustedText"></p></div></section>
+<section><h2>🔐 A Secret Little Room</h2><div class="card"><div style="font-size:40px">💌</div><p>Amar chotto Tultuli,<br>tomar jonno ekta bishesh chithi lukiye rekhechi. Sekhane pouchhate tomar nijer mishti naam-ta likhte hobe. Bolo toh, amar sei mishti Tultuli-r naam ki? 🤭</p>
+<input id="password" type="password" placeholder="Enter your secret key"><br><button onclick="checkPassword()">Open My Secret 💗</button><p id="result"></p>
+<div id="secretLetter" class="hidden card"><h2>💗 Just For You</h2><p>Amar mishti Tultuli,<br>ei chotto universe-er ekta bishesh jayga shudhu tomar jonno. Tomar hashi, tomar dushtumi ar tomar mishti kothagulo amar kache onek special. Thank you for being a beautiful part of my story. 🤍</p><p class="heart">♡ Forever a special star ♡</p></div>
+</div></section>
+<section><h2>💗 One Last Thing...</h2><div class="card"><p>Puchki, ei website-ta hoyto ekta chotto digital universe. Kintu er protita page, protita tara ar protita lekhar pichhone royeche amar nijer hate sajano kichu sundor muhurto.</p><p style="margin-top:15px">Thank you for being a beautiful part of my story. ♡</p><div class="heart" style="margin-top:15px">🌙 💗 🌸</div></div></section>
+</main>
+<footer>Made with love by Puchku ♡<br><span>Our Little Galaxy 🌌</span></footer>
+<script>
+function enterGalaxy(){document.getElementById("universe").scrollIntoView({behavior:"smooth"})}
+function flowerMessage(){const messages=["Ei ful-ta tomar mishti hashir jonno! 🌸","Tumi nijer moto korei special! 🌷","Ajke ektu beshi hasbe kintu! 🤭","Tomar jonno ekrash bhalobasha! 💗"];document.getElementById("flowerText").textContent=messages[Math.floor(Math.random()*messages.length)]}
+function quiz(correct){document.getElementById("quizResult").textContent=correct?"Yayyy! Ekdom thik! 🤭🎀":"Abar bhebe dekho Puchki! 😂"}
+function openGift(){document.getElementById("gift").textContent="💝";document.getElementById("giftText").textContent="Surprise! Tomar jonno ekrash mishti bhalobasha! 🤍"}
+function ador(message){document.getElementById("adorText").textContent=message}
+function busted(){const messages=["Oii Puchkuuu! Abar dushtumi korle kintu tomar khobor ache! 😤🎀","Abar bhul korle? Ebar kintu Tultuli rag korbe! 🤭","Uff Puchku! Ektu shanto how dekhi! 😂","Ajker punishment: ekta mishti kotha boltei hobe! 💗"];document.getElementById("bustedText").textContent=messages[Math.floor(Math.random()*messages.length)]}
+function checkPassword(){const password=document.getElementById("password").value.trim().toLowerCase();const result=document.getElementById("result");const letter=document.getElementById("secretLetter");if(password==="tultuli"){result.textContent="Yayyy! Thik password! 🤭💗";letter.classList.remove("hidden")}else{const messages=["Areeee Puchkiii!! Password holo Tultuli! 🤣🎀","Abar bhulllll! Amar Tultuli koi gelo? 🤭","Eii mishtiii, nijer naam-tao bhule gele? 😂","Uff Puchkiii, chabita toh tomar naam-ei ache! 🎀"];result.textContent=messages[Math.floor(Math.random()*messages.length)];letter.classList.add("hidden")}}
+</script>
+</body>
+</html>
